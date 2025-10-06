@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インタラクティブで学ぶ！基数変換の世界</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .step-process {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-relaxed text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-indigo-700 mb-2">インタラクティブで学ぶ！基数変換の世界 🌐</h1>
+            <p class="text-lg text-gray-600">コンピュータの「言葉」を翻訳する方法をマスターしよう！</p>
+        </header>
+
+        <!-- 1. 10進数と2進数の相互変換 -->
+        <section class="bg-white p-6 rounded-xl shadow-lg mb-10">
+            <h2 class="text-2xl font-bold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-4">1. 10進数と2進数の相互変換 🔄</h2>
+            <p class="mb-6">コンピュータは電気のON(1)とOFF(0)で情報を処理するため、2進数が使われます。まずは基本の翻訳ルールから始めましょう。</p>
+            
+            <!-- 1.1 10進数から2進数へ -->
+            <div class="bg-indigo-50 p-6 rounded-lg mb-6">
+                <h3 class="text-xl font-semibold mb-3">1.1 10進数を2進数に変換してみよう！</h3>
+                <p class="mb-4">10進数の数値を、商が0になるまで2で割り続け、その時の「余り」を下から順に並べる方法（除算法）で変換します。</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="decToBinInput" class="flex-grow p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-400" placeholder="例: 69 または 13.625">
+                    <button onclick="convertDecToBin()" class="bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition">変換</button>
+                </div>
+                <div id="decToBinResult" class="mt-4 bg-white p-4 rounded-md shadow-inner hidden">
+                    <p class="font-bold">2進数の結果:</p>
+                    <p id="decToBinOutput" class="font-mono text-lg text-green-700 break-all"></p>
+                    <p class="font-bold mt-3">計算過程:</p>
+                    <p id="decToBinProcess" class="font-mono text-sm text-gray-600 step-process"></p>
+                </div>
+            </div>
+
+            <!-- 1.2 2進数から10進数へ -->
+            <div class="bg-green-50 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3">1.2 2進数を10進数に変換してみよう！</h3>
+                <p class="mb-4">2進数の各桁の数値に、その桁の「重み（2のべき乗）」を掛けて、すべてを足し合わせます。</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="binToDecInput" class="flex-grow p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400" placeholder="例: 1000101 または 1101.101">
+                    <button onclick="convertBinToDec()" class="bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700 transition">変換</button>
+                </div>
+                <div id="binToDecResult" class="mt-4 bg-white p-4 rounded-md shadow-inner hidden">
+                    <p class="font-bold">10進数の結果:</p>
+                    <p id="binToDecOutput" class="font-mono text-lg text-indigo-700 break-all"></p>
+                    <p class="font-bold mt-3">計算過程:</p>
+                    <p id="binToDecProcess" class="font-mono text-sm text-gray-600 step-process"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 16進数との相互変換 -->
+        <section class="bg-white p-6 rounded-xl shadow-lg mb-10">
+            <h2 class="text-2xl font-bold text-purple-600 border-b-2 border-purple-200 pb-2 mb-4">2. 16進数との相互変換 🔢</h2>
+            <p class="mb-6">2進数は桁数が多くなりがちです。そこで、より簡潔に表現できる16進数(0-9, A-F)がよく使われます。2進数の4桁が16進数の1桁にピッタリ対応するのが特徴です。</p>
+            
+            <!-- 2.1 2進数と16進数の相互変換 -->
+            <div class="bg-purple-50 p-6 rounded-lg mb-6">
+                <h3 class="text-xl font-semibold mb-3">2.1 2進数 ⇔ 16進数の超カンタン変換</h3>
+                <p class="mb-4">2進数を右から4桁ずつ区切り、それぞれを16進数に変換します。逆も同様です。</p>
+                <!-- 2進数 -> 16進数 -->
+                <div class="mb-4">
+                    <label class="font-semibold block mb-2">2進数から16進数へ</label>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="binToHexInput" class="flex-grow p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-400" placeholder="例: 10001101011101">
+                        <button onclick="convertBinToHex()" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-purple-700 transition">変換</button>
+                    </div>
+                     <div id="binToHexResult" class="mt-4 bg-white p-4 rounded-md shadow-inner hidden">
+                        <p id="binToHexOutput" class="font-mono text-lg text-purple-700 break-all"></p>
+                        <p id="binToHexProcess" class="font-mono text-sm text-gray-600 step-process mt-2"></p>
+                    </div>
+                </div>
+                 <!-- 16進数 -> 2進数 -->
+                <div>
+                     <label class="font-semibold block mb-2">16進数から2進数へ</label>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="hexToBinInput" class="flex-grow p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-400" placeholder="例: 235D">
+                         <button onclick="convertHexToBin()" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-purple-700 transition">変換</button>
+                    </div>
+                     <div id="hexToBinResult" class="mt-4 bg-white p-4 rounded-md shadow-inner hidden">
+                        <p id="hexToBinOutput" class="font-mono text-lg text-purple-700 break-all"></p>
+                        <p id="hexToBinProcess" class="font-mono text-sm text-gray-600 step-process mt-2"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.2 10進数から16進数へ -->
+            <div class="bg-purple-50 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3">2.2 10進数を16進数に変換</h3>
+                <p class="mb-4">10進数を16で割り、余りを下から並べます。</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="decToHexInput" class="flex-grow p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-400" placeholder="例: 9053">
+                    <button onclick="convertDecToHex()" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-purple-700 transition">変換</button>
+                </div>
+                <div id="decToHexResult" class="mt-4 bg-white p-4 rounded-md shadow-inner hidden">
+                    <p id="decToHexOutput" class="font-mono text-lg text-purple-700 break-all"></p>
+                    <p id="decToHexProcess" class="font-mono text-sm text-gray-600 step-process mt-2"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 2の補数 -->
+        <section class="bg-white p-6 rounded-xl shadow-lg mb-10">
+            <h2 class="text-2xl font-bold text-red-600 border-b-2 border-red-200 pb-2 mb-4">3. 負の数の表現（2の補数）➖</h2>
+            <p class="mb-6">コンピュータが負の数を扱うための賢い仕組みです。これを使うと、引き算を足し算として計算できます。ここでは8ビットで表現します。</p>
+             <div class="bg-red-50 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3">2の補数を計算してみよう</h3>
+                <p class="mb-4">正の整数(0〜127)を入力して、その負の値を2の補数で表現します。</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="number" id="twosCompInput" class="flex-grow p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-400" placeholder="例: 5" min="0" max="127">
+                    <button onclick="calculateTwosComplement()" class="bg-red-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700 transition">計算</button>
+                </div>
+                <div id="twosCompResult" class="mt-4 bg-white p-4 rounded-md shadow-inner hidden">
+                    <p id="twosCompOutput" class="font-mono text-sm text-gray-600 step-process"></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. 浮動小数点数 -->
+        <section class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-teal-600 border-b-2 border-teal-200 pb-2 mb-4">4. 浮動小数点数 🔭</h2>
+            <p class="mb-4">非常に大きな数や小さな数を効率的に表現するための形式です。「符号」「指数部」「仮数部」の3つに分けて表現します。</p>
+            <div class="bg-teal-50 p-6 rounded-lg">
+                <p class="font-semibold mb-2">単精度浮動小数点数（32ビット）の構成</p>
+                <!--  -->
+                <div class="flex border-2 border-teal-500 rounded-lg overflow-hidden font-mono text-center">
+                    <div class="bg-red-200 p-3 flex-shrink-0">
+                        <span class="block font-bold">符号部</span>
+                        <span class="block text-sm">1 bit</span>
+                    </div>
+                    <div class="bg-yellow-200 p-3 w-1/3">
+                        <span class="block font-bold">指数部</span>
+                        <span class="block text-sm">8 bit</span>
+                    </div>
+                    <div class="bg-blue-200 p-3 flex-grow">
+                        <span class="block font-bold">仮数部</span>
+                        <span class="block text-sm">23 bit</span>
+                    </div>
+                </div>
+                <ul class="list-disc list-inside mt-4 space-y-1 text-sm">
+                    <li><strong>符号部:</strong> 0なら正、1なら負を表します。</li>
+                    <li><strong>指数部:</strong> 小数点をどれだけ動かすか（2の何乗か）を示します。</li>
+                    <li><strong>仮数部:</strong> 実際の数字の並び（有効数字）を表します。</li>
+                </ul>
+                <p class="text-sm mt-3 text-gray-600">この仕組みにより、限られたビット数で非常に広範囲の値を効率的に扱うことができます。</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- Helper Functions ---
+        function displayResult(resultEl, outputEl, processEl, output, process) {
+            document.getElementById(resultEl).classList.remove('hidden');
+            document.getElementById(outputEl).textContent = output;
+            document.getElementById(processEl).innerHTML = process;
+        }
+
+        function displaySingleResult(resultEl, outputEl, output) {
+            document.getElementById(resultEl).classList.remove('hidden');
+            document.getElementById(outputEl).innerHTML = output;
+        }
+
+        function validateInput(input, regex, errorMessage) {
+            if (!regex.test(input)) {
+                alert(errorMessage);
+                return false;
+            }
+            return true;
+        }
+
+        // --- Conversion Functions ---
+
+        // 1.1 10進数 -> 2進数
+        function convertDecToBin() {
+            const input = document.getElementById('decToBinInput').value.trim();
+            if (!validateInput(input, /^-?\d*\.?\d+$/, '有効な10進数を入力してください。')) return;
+
+            const num = parseFloat(input);
+            const isNegative = num < 0;
+            const absNum = Math.abs(num);
+            let integerPart = Math.floor(absNum);
+            let fractionalPart = absNum - integerPart;
+
+            // 整数部の変換
+            let integerBinary = integerPart.toString(2);
+            let intProcess = `整数部 (${integerPart}) の変換:\n`;
+            let tempInt = integerPart;
+            if (tempInt === 0) {
+                 intProcess += `0 ÷ 2 = 0 ... 余り 0\n`;
+            } else {
+                while (tempInt > 0) {
+                    const remainder = tempInt % 2;
+                    intProcess += `${tempInt} ÷ 2 = ${Math.floor(tempInt / 2)} ... 余り ${remainder}\n`;
+                    tempInt = Math.floor(tempInt / 2);
+                }
+            }
+            intProcess += `余りを下から並べます: ${integerBinary}`;
+            
+            // 小数部の変換
+            let fractionalBinary = '';
+            let fracProcess = '';
+            if (fractionalPart > 0) {
+                fracProcess = `\n\n小数部 (${fractionalPart}) の変換:\n`;
+                const MAX_ITERATIONS = 32; // 無限小数対策
+                for (let i = 0; i < MAX_ITERATIONS && fractionalPart > 0; i++) {
+                    const originalFrac = fractionalPart;
+                    fractionalPart *= 2;
+                    const bit = Math.floor(fractionalPart);
+                    fracProcess += `${originalFrac.toFixed(4)} × 2 = ${fractionalPart.toFixed(4)} → 整数部: ${bit}\n`;
+                    fractionalBinary += bit;
+                    fractionalPart -= bit;
+                }
+                fracProcess += `整数部を上から並べます: .${fractionalBinary}`;
+            }
+
+            const finalBinary = (isNegative ? '-' : '') + integerBinary + (fractionalBinary ? '.' + fractionalBinary : '');
+            const finalProcess = intProcess + fracProcess;
+            
+            displayResult('decToBinResult', 'decToBinOutput', 'decToBinProcess', finalBinary, finalProcess);
+        }
+        
+        // 1.2 2進数 -> 10進数
+        function convertBinToDec() {
+            const input = document.getElementById('binToDecInput').value.trim();
+            if (!validateInput(input, /^-?[01]*\.?[01]+$/, '有効な2進数(0と1)を入力してください。')) return;
+
+            const isNegative = input.startsWith('-');
+            const absInput = isNegative ? input.substring(1) : input;
+            
+            const parts = absInput.split('.');
+            const integerPart = parts[0];
+            const fractionalPart = parts[1] || '';
+
+            // 整数部の変換
+            let integerDecimal = 0;
+            let intProcess = `整数部 (${integerPart}) の変換:\n`;
+            let intFormula = [];
+            for (let i = 0; i < integerPart.length; i++) {
+                const bit = parseInt(integerPart[i]);
+                const power = integerPart.length - 1 - i;
+                const weight = Math.pow(2, power);
+                integerDecimal += bit * weight;
+                if (bit === 1) {
+                    intFormula.push(`${bit}×2^${power}(=${weight})`);
+                }
+            }
+            intProcess += intFormula.join(' + ') + ` = ${integerDecimal}`;
+
+            // 小数部の変換
+            let fractionalDecimal = 0;
+            let fracProcess = '';
+            if (fractionalPart) {
+                fracProcess = `\n\n小数部 (.${fractionalPart}) の変換:\n`;
+                let fracFormula = [];
+                for (let i = 0; i < fractionalPart.length; i++) {
+                    const bit = parseInt(fractionalPart[i]);
+                    const power = -(i + 1);
+                    const weight = Math.pow(2, power);
+                    fractionalDecimal += bit * weight;
+                    if (bit === 1) {
+                        fracFormula.push(`${bit}×2^${power}(=${weight})`);
+                    }
+                }
+                 fracProcess += fracFormula.join(' + ') + ` = ${fractionalDecimal}`;
+            }
+
+            const finalDecimal = (isNegative ? '-' : '') + (integerDecimal + fractionalDecimal);
+            const finalProcess = intProcess + fracProcess;
+            
+            displayResult('binToDecResult', 'binToDecOutput', 'binToDecProcess', finalDecimal, finalProcess);
+        }
+
+        // 2.1 2進数 -> 16進数
+        function convertBinToHex() {
+            const input = document.getElementById('binToHexInput').value.trim().replace(/\s/g, '');
+            if (!validateInput(input, /^[01]+$/, '有効な2進数(0と1)を入力してください。')) return;
+            
+            let paddedInput = input;
+            while (paddedInput.length % 4 !== 0) {
+                paddedInput = '0' + paddedInput;
+            }
+
+            let hex = '';
+            let process = `1. 右から4ビットずつ区切ります (左の不足分は0で埋めます):\n`;
+            const chunks = [];
+            for (let i = 0; i < paddedInput.length; i += 4) {
+                chunks.push(paddedInput.substring(i, i + 4));
+            }
+            process += chunks.join(' | ') + '\n\n2. 各グループを16進数に変換します:\n';
+
+            chunks.forEach(chunk => {
+                const decimalValue = parseInt(chunk, 2);
+                const hexValue = decimalValue.toString(16).toUpperCase();
+                hex += hexValue;
+                process += `${chunk} (2進) = ${decimalValue} (10進) = ${hexValue} (16進)\n`;
+            });
+            process += `\n3. 結合します: ${hex}`
+
+            displayResult('binToHexResult', 'binToHexOutput', 'binToHexProcess', hex, process);
+        }
+
+        // 2.1 16進数 -> 2進数
+        function convertHexToBin() {
+             const input = document.getElementById('hexToBinInput').value.trim().toUpperCase();
+             if (!validateInput(input, /^[0-9A-F]+$/, '有効な16進数(0-9, A-F)を入力してください。')) return;
+
+             let binary = '';
+             let process = '1. 各桁を4ビットの2進数に変換します:\n';
+             for(let i = 0; i < input.length; i++) {
+                 const char = input[i];
+                 const decimalValue = parseInt(char, 16);
+                 const binaryValue = decimalValue.toString(2).padStart(4, '0');
+                 binary += binaryValue + ' ';
+                 process += `${char} (16進) = ${binaryValue} (2進)\n`;
+             }
+             process += `\n2. 結合します: ${binary.trim()}`;
+
+             displayResult('hexToBinResult', 'hexToBinOutput', 'hexToBinProcess', binary.trim(), process);
+        }
+        
+        // 2.2 10進数 -> 16進数
+        function convertDecToHex() {
+            const input = document.getElementById('decToHexInput').value.trim();
+            if (!validateInput(input, /^\d+$/, '正の整数を入力してください。')) return;
+
+            let num = parseInt(input, 10);
+            if (num === 0) {
+                displayResult('decToHexResult', 'decToHexOutput', 'decToHexProcess', '0', '0 ÷ 16 = 0 ... 余り 0');
+                return;
+            }
+            
+            const hexChars = "0123456789ABCDEF";
+            let hex = '';
+            let process = '';
+            let tempNum = num;
+            
+            while(tempNum > 0) {
+                const remainder = tempNum % 16;
+                const remainderHex = hexChars[remainder];
+                process += `${tempNum} ÷ 16 = ${Math.floor(tempNum / 16)} ... 余り ${remainder} (${remainderHex})\n`;
+                hex = remainderHex + hex;
+                tempNum = Math.floor(tempNum / 16);
+            }
+            process += '\n余りを下から並べます。';
+
+            displayResult('decToHexResult', 'decToHexOutput', 'decToHexProcess', hex, process);
+        }
+
+        // 3. 2の補数
+        function calculateTwosComplement() {
+            const input = document.getElementById('twosCompInput').value.trim();
+            if (!validateInput(input, /^\d+$/, '正の整数を入力してください。')) return;
+            
+            const num = parseInt(input);
+            if (num > 127 || num < 0) {
+                alert('0から127の間の整数を入力してください。');
+                return;
+            }
+
+            const binary = num.toString(2).padStart(8, '0');
+            
+            let onesComplement = '';
+            for (let bit of binary) {
+                onesComplement += (bit === '0' ? '1' : '0');
+            }
+
+            const twosComplementDecimal = parseInt(onesComplement, 2) + 1;
+            const twosComplement = twosComplementDecimal.toString(2).padStart(8, '0');
+            
+            let output = `入力: ${num} (10進)\n`;
+            output += `1. 8ビットの2進数に変換: <strong class="text-indigo-600">${binary}</strong>\n`;
+            output += `2. 全ビットを反転 (1の補数): <strong class="text-green-600">${onesComplement}</strong>\n`;
+            output += `3. 1を加える (2の補数): <strong class="text-red-600">${twosComplement}</strong>\n\n`;
+            output += `結果: <strong>-${num}</strong> は8ビットの2の補数表現で <strong>${twosComplement}</strong> となります。`;
+
+            displaySingleResult('twosCompResult', 'twosCompOutput', output);
+        }
+
+    </script>
+</body>
+</html>
